@@ -1,0 +1,49 @@
+Python 3.12.16 on linux
+START sequential server on 127.0.0.1:43777
+PASS local client GET /index.html: HTTP/1.0 200 OK, 184 body bytes, matches fixture
+PASS Chromium 131.0.6778.0: status=200, heading='Socket server works'
+PASS missing-file GET: HTTP/1.0 404 Not Found
+PASS client PUT /upload.txt: HTTP/1.0 200 OK, 96 saved bytes, reply='Saved upload.txt'
+  verified SHA-256: d717f360641a030565663b9d1b5d31b75a41a15740b0fb3899a16c5cfd4f24b5
+PASS binary PUT and GET with a space in the name: 262144 bytes round-trip
+PASS empty PUT: HTTP/1.0 200 OK, 0 bytes saved
+PASS incomplete length-framed PUT: 400, existing file preserved, temporary file removed
+  server | GET /index.html -> 200
+  server | GET /index.html -> 200
+  server | Request ended with 404
+  server | PUT upload.txt -> 200
+  server | PUT binary%20sample.bin -> 200
+  server | GET /binary%20sample.bin -> 200
+  server | PUT empty.bin -> 200
+  server | Request ended with 400
+  server | Shutdown requested.
+PASS graceful shutdown: exit=0
+START threaded server on 127.0.0.1:42393
+PASS concurrent GET: second client returned HTTP/1.0 200 OK in 0.032 s while first request was incomplete
+  server | GET /index.html -> 200
+  server | GET /index.html -> 200
+  server | Shutdown requested.
+PASS graceful shutdown: exit=0
+PASS Internet GET gaia.cs.umass.edu/wireshark-labs/HTTP-wireshark-file1.html via configured HTTP proxy: HTTP/1.0 200 OK, 128 body bytes
+  body excerpt: <html>
+Congratulations.  You've downloaded the file 
+http://gaia.cs.umass.edu/wireshark-labs/HTTP-wireshark-fi
+
+
+Windows PowerShell 5.1 | User-provided evidence | December 15, 2026 (ET)
+Local server
+  py -3 myserver.py 5678 --root www
+  Listening on 127.0.0.1:5678 (sequential)
+  GET /index.html -> 200
+  Request ended with 404
+  PUT upload.txt -> 200
+
+Direct public GET
+  py -3 myclient.py gaia.cs.umass.edu 80 GET /wireshark-labs/HTTP-wireshark-file1.html
+  HTTP/1.1 200 OK
+  Date: Wed, 16 Dec 2026 04:48:20 GMT
+  Content-Length: 128
+  Connection: close
+  Body begins: Congratulations.  You've downloaded the file
+
+The PowerShell screenshots are included in Test_Cases.pdf.
