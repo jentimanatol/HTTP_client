@@ -47,3 +47,21 @@ Direct public GET
   Body begins: Congratulations.  You've downloaded the file
 
 The PowerShell screenshots are included in Test_Cases.pdf.
+
+
+Windows batch launchers | User-provided evidence | December 16, 2026 (ET)
+Server window
+  Listening on 127.0.0.1:5678 (sequential)
+  GET /index.html -> 200
+  GET /index.html -> 200
+  GET /index.html -> 200
+
+Client window
+  HTTP/1.0 200 OK
+  Content-Length: 184
+  Content-Type: text/html
+  Connection: close
+  <h1>Socket server works</h1>
+  Press any key to continue . . .
+
+The launcher screenshots are included on page 3 of Test_Cases.pdf.

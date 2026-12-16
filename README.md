@@ -5,8 +5,13 @@ COMP.5630 Data Communications I · UMass Lowell
 
 ## Run on Windows
 
-Extract this ZIP and open two PowerShell windows in the extracted folder.
-The client and server use Python 3.10 or later and the standard library.
+Extract this ZIP. The client and server use Python 3.10 or later and the standard library.
+
+1. Double-click `start_server.bat` and leave that window open.
+2. Double-click `start_client.bat`. It requests `index.html` and pauses so you can read the response.
+3. Press **Ctrl+C** in the server window when finished.
+
+The PowerShell commands below provide the same startup plus the additional GET and PUT demonstrations.
 
 **Window 1**
 
@@ -51,6 +56,7 @@ public test. The client accepts an explicit proxy URL with `--http-proxy`.
 ## Submission files
 
 - `myclient.py` and `myserver.py` contain the commented implementation.
+- `start_server.bat` and `start_client.bat` launch the Windows demo.
 - `Program_Design.pdf` describes the protocol, design choices, and extensions.
 - `Test_Cases.pdf` describes the test cases, results, and limitations, and includes the Windows PowerShell screenshots.
 - `execution_trace.txt` contains the recorded Linux test run and the Windows PowerShell results.
